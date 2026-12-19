@@ -108,7 +108,8 @@ def score_resume_against_jd(
         )
     if lexical_sim < 0.25:
         recs.append(
-            "Align core domain and tooling terms with the job description where genuinely supported."
+            "Align core domain and tooling terms with the job description "
+            "where genuinely supported."
         )
 
     return {
