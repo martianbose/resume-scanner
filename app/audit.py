@@ -1,20 +1,32 @@
 from __future__ import annotations
-import hashlib, json
-from datetime import datetime, timezone
+
+import hashlib
+import json
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+
 def digest_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
 
 class AuditLogger:
     def __init__(self, log_path: str | Path = "logs/scans.jsonl") -> None:
         self.log_path = Path(log_path)
 
-    def log_scan(self, *, resume_text: str, job_description: str, result: dict[str, Any], backend: str, metadata: dict[str, Any] | None = None) -> dict[str, Any]:
+    def log_scan(
+        self,
+        *,
+        resume_text: str,
+        job_description: str,
+        result: dict[str, Any],
+        backend: str,
+        metadata: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         record = {
-            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "timestamp_utc": datetime.now(UTC).isoformat(),
             "resume_sha256_16": digest_text(resume_text),
             "jd_sha256_16": digest_text(job_description),
             "backend": backend,

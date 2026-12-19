@@ -1,8 +1,10 @@
 from datetime import date
-from enum import Enum
+from enum import StrEnum
+
 from pydantic import BaseModel, Field
 
-class MedicalStatus(str, Enum):
+
+class MedicalStatus(StrEnum):
     FIT = "fit"
     FIT_WITH_RESTRICTIONS = "fit_with_restrictions"
     PENDING = "pending"
