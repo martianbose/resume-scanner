@@ -1,13 +1,11 @@
 # Resume Scanner
 
-Hybrid lexical (TF-IDF) + semantic resume-to-JD scanner with PDF/DOCX/TXT parsing, alias normalization, SHA-256 JSONL audit logging, and a decoupled medical-eligibility gate.
+An automated resume scanning and screening tool built to parse candidate resumes, extract structured information, and score or match profiles against job requirements.
 
-> Note: Similarity scores are decision-support heuristics; medical eligibility fields are administrative clearance gates, not clinical diagnoses.
+## Overview
 
-## Quickstart
-```bash
-pip install -e ".[dev]"
-ruff check app tests
-pytest -q
-uvicorn app.main:app --reload --port 8000
-```
+`resume-scanner` helps streamline early-stage resume review by turning unstructured CV/resume documents into consistent, searchable fields and relevance signals.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
